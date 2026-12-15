@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArcGIS</title>
+  </head>
+  <body>
+    <p>Газрын зураг руу буцаж, энэ цонхыг хаана уу.</p>
+    <script>
+      // Relay the SDK's code response (or a legacy Enterprise hash) only to our opener.
+      const { hash, search, origin, pathname } = location;
+      history.replaceState(null, "", pathname);
+      try {
+        if (window.opener && !opener.closed && opener.location.origin === origin) {
+          const type = hash ? "arcgis:auth:hash" : "arcgis:auth:location:search";
+          if (hash || search) opener.dispatchEvent(new CustomEvent(type, { detail: hash || search }));
+          window.close();
+        }
+      } catch {
+        // The original tab navigated away. The user can safely close this window.
+      }
+    </script>
+  </body>
+</html>

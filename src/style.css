@@ -2,7 +2,7 @@
 @layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source("./app");
-@source "./*.jsx";
+@source "./*.tsx";
 
 /* ------------------------------------------------------------------ */
 /* Theme: light (default) and dark, green accent                       */
@@ -116,7 +116,7 @@ body {
 }
 
 /* left | divider | map | divider | right — widths set by dragging the
-   dividers (src/splitters.js); each item has a fixed column so a hidden
+   dividers (src/splitters.tsx); each item has a fixed column so a hidden
    one does not shift the others. */
 .columns {
   --lw: clamp(240px, 18vw, 340px);
@@ -1687,8 +1687,8 @@ body.resizing .map-card {
   border-color: var(--app-border);
 }
 
-.user-button.signed-in .user-icon {
-  display: none;
+@media (max-width: 1300px) {
+  .user-button.signed-in { padding: 0; }
 }
 
 .user-button.signed-in .user-avatar {
@@ -1697,26 +1697,14 @@ body.resizing .map-card {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--app-accent) center / cover no-repeat;
-  color: #fff;
+  background: var(--app-accent-soft);
+  color: var(--app-accent-text);
   font-size: 0.7rem;
   font-weight: 700;
 }
 
-.user-avatar.has-photo {
-  color: transparent;
-}
-
 .user-menu[hidden] {
   display: none;
-}
-
-.um-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px 10px;
-  font-size: 0.82rem;
 }
 
 .um-label {
@@ -1750,10 +1738,6 @@ body.resizing .map-card {
 .um-item:hover {
   background: var(--app-accent-soft);
   color: var(--app-accent-text);
-}
-
-.login-gate[hidden] {
-  display: none;
 }
 
 @media (max-width: 360px) {

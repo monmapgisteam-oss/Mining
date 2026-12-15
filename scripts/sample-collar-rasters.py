@@ -28,7 +28,7 @@ RASTERS = [
     ("5_tif", "Соронзон орны 1-р босоо уламжлалын зураг"),
     ("4_tif", "Соронзон орны үлдэгдэл гажлын зураг"),
 ]
-AREA = [103.5, 48.5, 105, 49.5]  # Same bounds and collar criteria as src/drillholes.js.
+AREA = [103.5, 48.5, 105, 49.5]  # Same bounds and collar criteria as src/drillholes.tsx.
 WHERE = "DEPTH > 0 AND RL IS NOT NULL AND HOLEID IS NOT NULL"
 
 
