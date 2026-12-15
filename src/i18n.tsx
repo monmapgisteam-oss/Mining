@@ -342,6 +342,7 @@ const EN: Record<string, string> = {
   "Гарах": "Sign out",
   "ArcGIS бүртгэлээр нэвтрэх": "Sign in with ArcGIS",
   "ArcGIS профайл": "ArcGIS profile",
+  "Хэрэглэгчийн цэс": "Account menu",
   "Нэвтэрсэн": "Signed in",
   "Байгууллага": "Organization",
   "ArcGIS нэвтрэлтийг идэвхжүүлээгүй байна.": "ArcGIS sign-in is not configured yet.",

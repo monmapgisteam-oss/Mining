@@ -59,6 +59,36 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/* Sign-in                                                             */
+/* ------------------------------------------------------------------ */
+
+#login-gate {
+  --gate-shade: 20%;
+  background:
+    linear-gradient(180deg, rgb(4 32 35 / var(--gate-shade)) 30%, rgb(4 26 26 / 48%)),
+    radial-gradient(ellipse at center, transparent 40%, rgb(2 23 25 / 30%)),
+    var(--app-bg) url("/erdenet-mine.jpeg") 60% 15% / cover no-repeat;
+}
+
+.calcite-mode-dark #login-gate {
+  --gate-shade: 38%;
+}
+
+.gate-card {
+  /* Keep the area behind the logo opaque so its background blends into the card. */
+  background: linear-gradient(var(--app-card) 90px, color-mix(in srgb, var(--app-card) 87%, transparent));
+  border: 1px solid rgb(255 255 255 / 24%);
+  box-shadow: 0 24px 70px rgb(0 16 17 / 35%), 0 4px 16px rgb(0 16 17 / 12%);
+  backdrop-filter: blur(20px);
+}
+
+@media (max-height: 370px) {
+  #login-gate { padding-block: 8px; }
+  .gate-card { padding-block: 16px; }
+  .gate-logo { width: 72px; }
+}
+
+/* ------------------------------------------------------------------ */
 /* Header                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -1679,19 +1709,7 @@ body.resizing .map-card {
   outline-offset: 2px;
 }
 
-/* signed in: quiet pill with the person's initials (or photo) */
-.user-button.signed-in {
-  padding-left: 4px;
-  background: var(--app-card);
-  color: var(--app-text);
-  border-color: var(--app-border);
-}
-
-@media (max-width: 1300px) {
-  .user-button.signed-in { padding: 0; }
-}
-
-.user-button.signed-in .user-avatar {
+.user-button .user-avatar {
   display: grid;
   place-items: center;
   width: 30px;
@@ -1699,8 +1717,6 @@ body.resizing .map-card {
   border-radius: 50%;
   background: var(--app-accent-soft);
   color: var(--app-accent-text);
-  font-size: 0.7rem;
-  font-weight: 700;
 }
 
 .user-menu[hidden] {
@@ -1712,11 +1728,6 @@ body.resizing .map-card {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.um-sub {
-  color: var(--app-text-3);
-  font-size: 0.75rem;
 }
 
 .um-item {

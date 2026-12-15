@@ -24,14 +24,11 @@ function ArcGISLogin() {
 
   return (
     <div className="grid gap-3.5 text-left">
-      <div className="flex items-center gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-(--app-accent-soft) text-(--app-accent-text)">
+      <div className="flex items-center justify-center gap-2.5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-(--app-accent-soft) text-(--app-accent-text)">
           <calcite-icon icon={online ? "arcgis-online" : "arcgis-enterprise"} scale="m" />
         </span>
-        <div className="min-w-0 flex-1 wrap-anywhere">
-          <strong className="block text-[0.98rem]">{online ? "ArcGIS Online" : "ArcGIS Enterprise"}</strong>
-          {host && <span className="um-sub" data-no-i18n="">{host}</span>}
-        </div>
+        <strong className="text-[0.98rem]">{online ? "ArcGIS Online" : "ArcGIS Enterprise"}</strong>
       </div>
       {notices[loginStatus] && (
         <p className="m-0 rounded-lg bg-(--app-card-2) px-3 py-2.5 text-[0.8rem] leading-relaxed text-(--app-text-2)" role="status">
@@ -65,20 +62,19 @@ function CloseButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-function Avatar({ name, photo }: { name: string; photo?: string | null }) {
+function Avatar({ photo }: { photo?: string | null }) {
   const [broken, setBroken] = useState(false);
-  const initials = name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
   return (
-    <span className="user-avatar shrink-0 overflow-hidden" aria-hidden="true" data-no-i18n="">
+    <span className="user-avatar shrink-0 overflow-hidden" aria-hidden="true">
       {photo && !broken
         ? <img className="size-full object-cover" alt="" src={photo} onError={() => setBroken(true)} />
-        : initials}
+        : <calcite-icon icon="user" scale="s" />}
     </span>
   );
 }
 
 export function AccountButton() {
-  const { user, portalName, portalUrl, signOut } = useHeaderState();
+  const { user, portalUrl, signOut } = useHeaderState();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -107,36 +103,28 @@ export function AccountButton() {
   }, [open]);
 
   if (!user) return null;
-  const name = user.fullName || user.username;
   return (
     <div className="user-box relative" id="user-box" ref={box}>
       <button
         ref={button}
-        className="user-button signed-in inline-flex h-[38px] cursor-pointer items-center gap-2 rounded-full border border-solid border-(--app-accent-text) bg-(--app-accent-text) py-0 pr-3.5 pl-2.5 [font-family:inherit] text-[0.8rem] font-semibold whitespace-nowrap text-(--calcite-color-text-inverse) hover:brightness-108 max-[1301px]:w-[38px] max-[1301px]:justify-center max-[1301px]:px-0"
+        className="user-button signed-in round-button"
         id="user-button"
         type="button"
         aria-expanded={open}
         aria-controls="user-menu"
-        aria-label={name}
-        data-no-i18n=""
+        aria-label="Хэрэглэгчийн цэс"
         onClick={() => setOpen(!open)}
       >
-        <Avatar name={name} photo={user.thumbnailUrl} />
-        <span className="user-label max-w-[140px] truncate max-[1301px]:hidden">{name}</span>
+        <Avatar photo={user.thumbnailUrl} />
       </button>
       <section
-        className="user-menu absolute top-[calc(100%+8px)] right-0 z-60 box-border max-h-[calc(100dvh-72px)] w-[min(320px,100vw-24px)] overflow-y-auto rounded-[14px] border border-solid border-(--app-border) bg-(--app-card) p-4 text-(--app-text) shadow-[0_8px_28px_rgb(0_0_0/18%)]"
+        className="user-menu absolute top-[calc(100%+8px)] right-0 z-60 box-border max-h-[calc(100dvh-72px)] w-[min(240px,100vw-24px)] overflow-y-auto rounded-[14px] border border-solid border-(--app-border) bg-(--app-card) p-3 text-(--app-text) shadow-[0_8px_28px_rgb(0_0_0/18%)]"
         id="user-menu" aria-label="ArcGIS" hidden={!open}
       >
         {open && (
           <>
-            <div className="mb-3 flex items-start gap-3">
-              <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere text-[0.9rem]">
-                <span className="um-label">Нэвтэрсэн</span>
-                <strong data-no-i18n="">{name}</strong>
-                <span className="um-sub" data-no-i18n="">{user.username}</span>
-                {portalName && <span className="um-sub" data-no-i18n="">{portalName}</span>}
-              </div>
+            <div className="mb-2 flex items-center justify-between gap-3 pl-2.5">
+              <span className="um-label">Нэвтэрсэн</span>
               <CloseButton onClick={dismiss} />
             </div>
             <a className="um-item box-border no-underline" href={portalUrl + "/home/user.html?user=" + encodeURIComponent(user.username)} target="_blank" rel="noopener noreferrer">
@@ -179,9 +167,9 @@ export function LoginGate({ children }: { children: React.ReactNode }) {
   return (
     <div
       id="login-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"
-      className="fixed inset-0 z-100 grid place-items-center overflow-auto bg-(--app-bg)"
+      className="fixed inset-0 z-100 flex overflow-auto p-4"
     >
-      <div className="gate-card box-border w-[min(380px,100%-32px)] rounded-2xl border border-solid border-(--app-border) bg-(--app-card) p-6 text-center text-(--app-text) shadow-[0_16px_48px_rgb(0_0_0/20%)]">
+      <div className="gate-card m-auto box-border w-full max-w-[400px] min-w-0 rounded-[20px] p-6 text-center text-(--app-text) sm:p-8">
         <img src="/erdenet-logo.png" alt="" className="gate-logo h-auto w-[92px]" />
         <h2 id="gate-title" className="mx-0 mt-3 mb-0.5 text-[1.05rem] tracking-[0.03em] text-(--app-accent-text)">
           “ЭРДЭНЭТ ҮЙЛДВЭР” ТӨҮГ

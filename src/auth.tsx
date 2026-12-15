@@ -55,24 +55,23 @@ export async function setupAuth() {
       }
     } catch {
       esriId.destroyCredentials();
-      updateHeader({ user: null, portalName: null, loginStatus: "failed" });
+      updateHeader({ user: null, loginStatus: "failed" });
       return;
     }
     if (!isPortalAdmin(portal, portalAddress.hostname)) {
       esriId.destroyCredentials();
-      updateHeader({ user: null, portalName: null, loginStatus: "denied" });
+      updateHeader({ user: null, loginStatus: "denied" });
       return;
     }
 
     credential.on("destroy", () => {
-      updateHeader({ user: null, portalName: null, loginStatus: "ready" });
+      updateHeader({ user: null, loginStatus: "ready" });
       // Discard map layers and in-memory data belonging to the old session.
       window.location.reload();
     });
-    const { username, fullName, thumbnailUrl } = portal.user;
+    const { username, thumbnailUrl } = portal.user;
     updateHeader({
-      user: { username, fullName, thumbnailUrl },
-      portalName: portal.name,
+      user: { username, thumbnailUrl },
       loginStatus: "signed-in",
     });
   }

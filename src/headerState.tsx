@@ -7,11 +7,10 @@ export interface HeaderState {
   holes: Collar[];
   onSelect?: (id: string) => void;
   onPreview?: (hole: Collar | null) => void;
-  user: { username: string; fullName?: string | null; thumbnailUrl?: string | null } | null;
+  user: { username: string; thumbnailUrl?: string | null } | null;
   loginStatus: LoginStatus;
   signIn?: (options?: { redirect?: boolean }) => Promise<void>;
   signOut?: () => void;
-  portalName?: string | null;
   portalUrl?: string;
 }
 
