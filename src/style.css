@@ -2,6 +2,7 @@
 @layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source("./app");
+@source "./*.jsx";
 
 /* ------------------------------------------------------------------ */
 /* Theme: light (default) and dark, green accent                       */
@@ -21,9 +22,10 @@
   --app-accent-dark: #007663;
   --app-accent-soft: #dff2ed;
   --app-shadow: 0 1px 2px rgba(0, 60, 50, 0.06), 0 4px 16px rgba(0, 60, 50, 0.07);
-  --calcite-color-brand: #00947d;
-  --calcite-color-brand-hover: #007f6b;
-  --calcite-color-brand-press: #006b5a;
+  --calcite-color-text-inverse: #fff;
+  --calcite-color-brand: var(--app-accent-text);
+  --calcite-color-brand-hover: #006b5a;
+  --calcite-color-brand-press: #005949;
 }
 
 .calcite-mode-dark {
@@ -238,20 +240,6 @@ body {
 /* Legend                                                              */
 /* ------------------------------------------------------------------ */
 
-.lg-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-size: 0.78rem;
-  color: var(--app-text-2);
-}
-
-.lg-summary strong {
-  color: var(--app-accent-text);
-}
-
 .link-button {
   border: 0;
   background: none;
@@ -262,73 +250,8 @@ body {
   cursor: pointer;
 }
 
-.lg-section {
-  border-top: 1px solid var(--app-border);
-  padding: 6px 0;
-}
-
-.lg-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.lg-collapse {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: none;
-  padding: 4px 0;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--app-text-2);
-  cursor: pointer;
-}
-
-.lg-status {
-  font-style: normal;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--app-accent-text);
-}
-
 .lg-section.layer-off .lg-rows {
   opacity: 0.45;
-}
-
-.lg-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.lg-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 6px 6px;
-  border: 0;
-  border-bottom: 1px solid var(--app-border);
-  background: none;
-  font: inherit;
-  font-size: 0.82rem;
-  text-align: left;
-  color: var(--app-text);
-  cursor: pointer;
-  user-select: none;
-}
-
-.lg-row:last-child {
-  border-bottom: 0;
-}
-
-.lg-row:hover {
-  background: var(--app-card-2);
 }
 
 .lg-row.off {
@@ -370,14 +293,6 @@ body {
 
 .lg-swatch.blob {
   border-radius: 50% 40% 55% 45%;
-}
-
-.lg-code {
-  flex: none;
-  width: 38px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--app-text-2);
 }
 
 /* ------------------------------------------------------------------ */
@@ -465,41 +380,6 @@ arcgis-scene[hidden] {
   width: min(400px, calc(100% - 68px));
 }
 
-.tool-popover[data-open-tool="draw"] .tool-row {
-  flex-wrap: wrap;
-}
-
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tool-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--calcite-color-text-3);
-}
-
-.tool-row {
-  display: flex;
-  gap: 8px;
-}
-
-.tool-row > * {
-  flex: 1;
-}
-
-.tool-section-title {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--calcite-color-text-3);
-}
-
 .project-list {
   display: flex;
   flex-direction: column;
@@ -520,15 +400,6 @@ arcgis-scene[hidden] {
   height: 12px;
   border-radius: 50%;
   flex: none;
-}
-
-.filter-count {
-  font-size: 0.85rem;
-  color: var(--calcite-color-text-2);
-}
-
-.filter-count strong {
-  color: var(--calcite-color-brand);
 }
 
 .bottom-dock {
@@ -656,10 +527,6 @@ arcgis-scene[hidden] {
   color: var(--app-text-3);
 }
 
-.body-details {
-  font-variant-numeric: tabular-nums;
-}
-
 .body-details .stat-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8rem), 1fr));
   margin-bottom: 6px;
@@ -686,10 +553,7 @@ arcgis-scene[hidden] {
 }
 
 .body-holes {
-  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.6rem), 1fr));
-  gap: 6px;
-  margin: 10px 0;
 }
 
 .body-holes button {
@@ -708,14 +572,6 @@ arcgis-scene[hidden] {
 .body-holes button:hover {
   background: var(--app-accent-soft);
   border-color: var(--app-accent);
-}
-
-.hole-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 .hole-metrics dt {
@@ -772,11 +628,6 @@ arcgis-scene[hidden] {
 .surface-classes dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
 .collar-surface a { display: inline-block; margin-top: 6px; color: var(--app-accent-text); font-size: 0.8rem; }
 
-.kv-list {
-  display: flex;
-  flex-direction: column;
-}
-
 .kv {
   display: flex;
   justify-content: space-between;
@@ -809,11 +660,6 @@ arcgis-scene[hidden] {
 }
 
 .hole-metrics ~ .layer-list .range { text-align: end; }
-
-.layer-list {
-  display: flex;
-  flex-direction: column;
-}
 
 .layer-row {
   display: grid;
@@ -921,11 +767,6 @@ arcgis-scene[hidden] {
 }
 
 .cu-scale {
-  margin-bottom: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-top: 8px;
   font-size: 0.68rem;
   color: var(--app-text-3);
 }
@@ -996,53 +837,11 @@ arcgis-scene[hidden] {
   display: none;
 }
 
-/* Detail action buttons */
-.action-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-  gap: 6px;
-  margin-top: 10px;
-}
-
 /* Cut-off slider under the legend */
-.cutoff-box {
-  margin-top: 8px;
-  padding: 10px 10px 4px;
-  border-radius: 10px;
-  background: var(--app-card-2);
-  border: 1px solid var(--app-border);
-}
-
-.cutoff-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  color: var(--app-text-2);
-}
-
-.cutoff-head b {
-  color: var(--app-accent-text);
-}
-
 .cutoff-box calcite-slider {
   --calcite-slider-track-color: color-mix(in srgb, var(--app-text) 24%, transparent);
   --calcite-slider-handle-fill-color: var(--app-accent);
   --calcite-color-text-3: var(--app-accent-text);
-}
-
-.cutoff-hint {
-  margin: 2px 0 4px;
-  font-size: 0.7rem;
-  color: var(--app-text-3);
-}
-
-.grade-curve {
-  margin: 12px 0 6px;
-  font-size: 0.76rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--app-text-2);
 }
 
 .model-curve .grade-curve {
@@ -1050,59 +849,14 @@ arcgis-scene[hidden] {
   padding-top: 10px;
 }
 
-.grade-curve summary,
-.curve-head,
-.curve-label,
-.curve-axis {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 8px;
-  flex-wrap: wrap;
-}
-
-.grade-curve summary {
-  align-items: center;
-  cursor: pointer;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--app-text);
-  list-style: none;
-}
-
 .grade-curve summary::-webkit-details-marker { display: none; }
 .grade-curve:not([open]) summary calcite-icon { transform: rotate(-90deg); }
-.curve-head { margin-top: 6px; font-size: 0.72rem; }
-.curve-head output { font-weight: 700; color: var(--app-accent-text); }
 
-.curve-plot {
-  margin: 0 7px;
-  touch-action: pan-y;
-  user-select: none;
-  cursor: crosshair;
-}
-
-.curve-row { padding-top: 10px; --series: var(--app-accent); }
+.curve-row { --series: var(--app-accent); }
 .curve-row[data-metric="meanCu"] { --series: #4089db; }
 .curve-row[data-metric="copper"] { --series: #d67b32; }
 .calcite-mode-dark .curve-row[data-metric="meanCu"] { --series: #69baff; }
 .calcite-mode-dark .curve-row[data-metric="copper"] { --series: #ffac68; }
-
-.curve-label { margin: 0 -7px 6px; }
-.curve-label b { color: var(--app-text); font-weight: 600; }
-.curve-track {
-  position: relative;
-  height: 34px;
-  border-bottom: 1px solid var(--app-border);
-  color: var(--series);
-}
-
-.curve-track svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
 
 .curve-track::before,
 .curve-track::after {
@@ -1134,58 +888,6 @@ arcgis-scene[hidden] {
 }
 
 .curve-single { top: 0; left: 0; }
-
-.curve-slider {
-  display: block;
-  width: 100%;
-  margin: 9px 0 1px;
-  accent-color: var(--app-accent);
-  cursor: pointer;
-}
-
-.curve-axis { font-size: 0.7rem; }
-
-/* Volumes in the cut panel */
-.volume-table-scroll {
-  overflow-x: auto;
-}
-
-.volume-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.74rem;
-}
-
-.volume-table th {
-  padding: 4px 3px;
-  text-align: left;
-  font-weight: 600;
-  color: var(--calcite-color-text-3);
-  border-bottom: 1px solid var(--app-border);
-}
-
-.volume-table td {
-  padding: 5px 3px;
-  border-bottom: 1px solid var(--app-border);
-  white-space: nowrap;
-}
-
-.vol-chip {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 5px;
-  border-radius: 50%;
-  vertical-align: -1px;
-}
-
-.vol-chip.outer {
-  background: rgb(255, 240, 70);
-}
-
-.vol-chip.inner {
-  background: rgb(240, 50, 40);
-}
 
 /* Compare */
 .compare-tray {
@@ -1281,10 +983,6 @@ arcgis-scene[hidden] {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   padding: 12px 18px;
-}
-
-.compare-col {
-  min-width: 0;
 }
 
 @container (width > 480px) {

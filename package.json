@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "preview": "next start"
+    "start": "sirv out --port 3000",
+    "preview": "sirv out --port 3001"
   },
   "dependencies": {
     "@arcgis/core": "^5.2.12",
@@ -20,6 +20,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "postcss": "^8.5.34",
+    "sirv-cli": "^3.0.1",
     "tailwindcss": "^4.3.5"
   }
 }

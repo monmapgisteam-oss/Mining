@@ -33,13 +33,13 @@ import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import { createMiningLayers, GEO_DATA_GROUP_ID, RASTER_GROUP_ID } from "./layers.js";
 import { setupRasterPreview } from "./rasterPreview.js";
 import { createDrillholeLayers, getDrillingTimeExtent } from "./drillholes.js";
-import { focusCut, setActiveView, setTimeExtent, setToolContext, SKETCH_LAYER_ID, toggleTool } from "./tools.js";
+import { focusCut, setActiveView, setTimeExtent, setToolContext, SKETCH_LAYER_ID, toggleTool } from "./tools.jsx";
 import { collarRenderer } from "./projects.js";
-import { setupDetails, selectHole, syncLeftColumn, clearBodySelection } from "./details.js";
-import { setupSearch } from "./search.js";
-import { createLegend } from "./legend.js";
+import { setupDetails, selectHole, syncLeftColumn, clearBodySelection } from "./details.jsx";
+import { setupSearch } from "./search.jsx";
+import { createLegend } from "./legend.jsx";
 import { setFilterDrill, applyFilters, filterState } from "./filters.js";
-import { setupHeaderFilters } from "./headerFilters.js";
+import { setupHeaderFilters } from "./headerFilters.jsx";
 import { setupGroundControl } from "./groundControl.js";
 import { setupSplitters } from "./splitters.js";
 import { setupI18n } from "./i18n.js";
@@ -212,7 +212,8 @@ const initialCollars = drill.getCollars();
   const box = document.getElementById("load-status");
   initialCollars.then(() => {
     box.classList.add("done");
-    box.innerHTML = "<b>✓ Бэлэн</b>";
+    box.querySelector(".spinner")?.remove();
+    box.querySelector("b").textContent = "✓ Бэлэн";
     setTimeout(() => (box.hidden = true), 1500);
   }, () => { box.textContent = "Алдаа гарлаа"; });
 }
@@ -448,7 +449,8 @@ let cursorText = "";
 function updateStatus(view) {
   if (!view) return;
   const scale = `1:${Math.round(view.scale).toLocaleString("en-US")}`;
-  statusBar.innerHTML = [`<b>${scale}</b>`, cursorText, view.type === "3d" ? TIPS_3D : TIPS_2D].filter(Boolean).join(" · ");
+  statusBar.querySelector("b").textContent = scale;
+  statusBar.querySelector("span").textContent = ` · ${[cursorText, view.type === "3d" ? TIPS_3D : TIPS_2D].filter(Boolean).join(" · ")}`;
 }
 for (const el of [view2d, view3d]) {
   el.viewOnReady().then(() => {

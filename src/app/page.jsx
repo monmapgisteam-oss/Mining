@@ -87,7 +87,7 @@ function MapPanel() {
       <div id="hover-tip" className="hover-tip" hidden />
       <div id="compare-tray" className="compare-tray" hidden />
       <section id="compare-view" className="compare-view" hidden />
-      <div id="status-bar" className="status-bar" />
+      <div id="status-bar" className="status-bar"><b /><span /></div>
       <div id="ground-control" className="ground-control" hidden>
         <button type="button" className="gc-label" title="Дарж солих: 100 → 50 → 15 %">
           <calcite-icon icon="surface" scale="s" />

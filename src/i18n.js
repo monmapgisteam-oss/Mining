@@ -70,6 +70,8 @@ const EN = {
   // "Show" panel
   "Харуулах": "Show",
   "Растер турших": "Preview raster",
+  "Дээж": "Samples",
+  "Растерын дээжийг шинэ цонхонд нээх": "Open raster samples in a new tab",
   "Амсрын зураг дээрх ангилал": "Mapped conditions at the collar",
   "Соронзон орны ижил утгын зураг": "Total magnetic intensity",
   "Соронзон орны үлдэгдэл гажлын зураг": "Residual magnetic anomaly",

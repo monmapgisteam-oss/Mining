@@ -72,12 +72,23 @@ export function LayerControls() {
           Газрын зүсэлт
         </button>
         <span className="mx-0.5 my-1 h-px bg-(--app-border)" aria-hidden="true" />
-        <label className="raster-preview grid min-w-0 gap-1 text-[0.75rem] font-semibold text-(--app-text-2)" htmlFor="raster-preview">
-          <span>Растер турших</span>
+        <div className="raster-preview grid min-w-0 gap-1 text-[0.75rem] font-semibold text-(--app-text-2)">
+          <div className="flex items-center justify-between gap-1">
+            <label htmlFor="raster-preview">Растер турших</label>
+            <a
+              className="py-1 text-(--app-accent-text) underline-offset-2"
+              href="/raster-preview/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Растерын дээжийг шинэ цонхонд нээх"
+            >
+              Дээж <span aria-hidden="true">↗</span>
+            </a>
+          </div>
           <select id="raster-preview">
             <option value="">Унтраалттай</option>
           </select>
-        </label>
+        </div>
         <span id="raster-status" className="raster-status" role="status" hidden />
       </div>
     </div>
