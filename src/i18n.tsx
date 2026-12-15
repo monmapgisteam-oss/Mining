@@ -350,7 +350,8 @@ const EN: Record<string, string> = {
   "Нэвтрэлт цуцлагдлаа.": "Sign-in cancelled.",
   "Бүртгэл шалгаж байна…": "Checking your account…",
   "Нэвтэрч байна…": "Signing in…",
-  "Зочноор үргэлжлүүлэх": "Continue as guest",
+  "Өөр бүртгэлээр нэвтрэх": "Sign in with another account",
+  "Энэ бүртгэл админ эрхгүй байна. Байгууллагын админ бүртгэлээр нэвтэрнэ үү.": "Access denied. Sign in with your organization's administrator account.",
   "Энэ цонхонд нэвтрэх": "Use this tab instead",
   "Нэвтэрч чадсангүй. Дахин оролдоно уу.": "Sign-in failed. Please try again.",
 
@@ -485,6 +486,11 @@ export function setupI18n() {
     attributes: true,
     attributeFilter: ATTRS,
   });
+  apply();
+}
+
+// The header is mounted only after the administrator check.
+export function setupLanguageToggle() {
   document.getElementById("lang-toggle")?.addEventListener("click", () => setLang(lang === "en" ? "mn" : "en"));
   apply();
 }

@@ -2,13 +2,12 @@ import type { Collar } from "./drillholes";
 import { useSyncExternalStore } from "react";
 
 // The map supplies its callbacks and data after the header has hydrated.
-export type LoginStatus = "checking" | "ready" | "unconfigured" | "unavailable" | "signing-in" | "blocked" | "cancelled" | "failed" | "signed-in";
+export type LoginStatus = "checking" | "ready" | "unconfigured" | "unavailable" | "signing-in" | "blocked" | "cancelled" | "failed" | "denied" | "signed-in";
 export interface HeaderState {
   holes: Collar[];
   onSelect?: (id: string) => void;
   onPreview?: (hole: Collar | null) => void;
   user: { username: string; fullName?: string | null; thumbnailUrl?: string | null } | null;
-  requireLogin: boolean;
   loginStatus: LoginStatus;
   signIn?: (options?: { redirect?: boolean }) => Promise<void>;
   signOut?: () => void;
@@ -19,7 +18,6 @@ export interface HeaderState {
 const initial: HeaderState = {
   holes: [],
   user: null,
-  requireLogin: process.env.NEXT_PUBLIC_REQUIRE_LOGIN === "true",
   loginStatus: "checking",
 };
 let snapshot = initial;

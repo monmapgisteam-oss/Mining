@@ -1,4 +1,4 @@
-import { Header, LoginGate } from "./Header";
+import { Header } from "./Header";
 import { LayerControls, MapToolbar } from "./MapControls";
 import MapRuntime from "./MapRuntime";
 
@@ -107,7 +107,7 @@ function MapPanel() {
 export default function Home() {
   return (
     <>
-      <LoginGate>
+      <div className="app-root flex h-dvh flex-col">
         <Header />
         <main className="workspace flex min-h-0 flex-1 flex-col p-2.5 pt-2 max-[1001px]:overflow-x-hidden max-[1001px]:overflow-y-auto max-[1001px]:pt-2.5">
           <div className="columns no-left grid min-h-0 flex-1 max-[1001px]:flex max-[1001px]:flex-none max-[1001px]:flex-col max-[1001px]:gap-3.5">
@@ -118,7 +118,7 @@ export default function Home() {
             <SelectionDetails />
           </div>
         </main>
-      </LoginGate>
+      </div>
       <MapRuntime />
     </>
   );

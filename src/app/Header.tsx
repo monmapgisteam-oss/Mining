@@ -2,8 +2,6 @@ import { HoleSearch } from "../search";
 import { AccountButton } from "./Account";
 import ThemeToggle from "./ThemeToggle";
 
-export { LoginGate } from "./Account";
-
 function Brand() {
   return (
     <div className="brand flex flex-none items-center gap-3.5">

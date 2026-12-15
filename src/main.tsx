@@ -51,6 +51,9 @@ import { setupSplitters } from "./splitters";
 import { createGeologyModel } from "./gradeShell";
 import { isDrillholesOnly, setDrillholesOnly } from "./isolate";
 import { utmToMercator } from "./utm";
+import { setupLanguageToggle } from "./i18n";
+
+setupLanguageToggle();
 
 // Optional ArcGIS Location Platform API key (see .env.example)
 const apiKey = process.env.NEXT_PUBLIC_ARCGIS_API_KEY;
