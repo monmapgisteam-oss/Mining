@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Эрдэнэт үйлдвэр — Геологийн 3D систем</title>
+    <link rel="icon" type="image/png" href="/erdenet-logo.png" />
+  </head>
+  <body class="calcite-mode-light">
+    <div class="app-root">
+      <!-- Header: logo, title + breadcrumb, view switch -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-logo" id="app-logo"><img src="/erdenet-logo.png" alt="Эрдэнэт үйлдвэр" /></div>
+          <div class="brand-text">
+            <h1>“ЭРДЭНЭТ ҮЙЛДВЭР” ТӨҮГ</h1>
+            <nav class="crumbs">
+              <span>Геологийн мэдээллийн систем</span>
+              <calcite-icon icon="chevron-right" scale="s"></calcite-icon>
+              <span id="crumb-mode">Цооногийн 3D газрын зураг</span>
+            </nav>
+          </div>
+        </div>
+        <!-- Filters (area, Cu, rock, year) -->
+        <div class="header-filters" id="header-filters"></div>
+        <!-- Hole search -->
+        <div class="search" id="search">
+          <calcite-icon icon="search" scale="s"></calcite-icon>
+          <input id="hole-search" type="search" autocomplete="off" spellcheck="false"
+            placeholder="Цооног хайх (ж: CEN-10207)" aria-label="Цооног хайх" />
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
+        <div class="topbar-end">
+          <button class="round-button" id="theme-toggle" type="button" title="Өнгөний горим">
+            <calcite-icon icon="moon" scale="s"></calcite-icon>
+          </button>
+          <button class="round-button lang-button" id="lang-toggle" type="button" data-no-i18n title="Switch to English" aria-label="Switch to English">
+            <span class="lang-code">EN</span>
+          </button>
+          <div class="user-box" id="user-box">
+            <button class="user-button" id="user-button" type="button" aria-haspopup="menu" aria-expanded="false">
+              <span class="user-avatar" aria-hidden="true"></span>
+              <calcite-icon class="user-icon" icon="user" scale="s"></calcite-icon>
+              <span class="user-label">Нэвтрэх</span>
+            </button>
+            <div class="user-menu" id="user-menu" role="menu" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <div class="columns">
+          <!-- Left: filterable legend + strip log of the selected hole -->
+          <aside class="side left">
+            <section class="card" id="hole-column" hidden>
+              <header class="card-head">
+                <h3>Цооногийн бүтэц</h3>
+                <p>Чулуулгийн давхарга, Cu агуулга гүнээр</p>
+              </header>
+              <div class="card-body" id="hole-column-body"></div>
+            </section>
+            <section class="card" id="legend-card" hidden>
+              <header class="card-head foldable" id="legend-head" title="Нээх / хураах">
+                <div>
+                  <h3>Тайлбар</h3>
+                  <p>Дарж шүүнэ · давхар дарвал зөвхөн тэр</p>
+                </div>
+                <calcite-icon class="fold-icon" icon="chevron-up" scale="s"></calcite-icon>
+              </header>
+              <div class="card-body" id="legend-body"></div>
+            </section>
+          </aside>
+          <div class="splitter" data-side="left" role="separator" aria-orientation="vertical" aria-controls="map-card" aria-label="Зүүн самбарын өргөн" tabindex="0"><span class="grip"></span></div>
+
+          <!-- Map -->
+          <section class="map-card" id="map-card">
+            <arcgis-map id="map-2d"></arcgis-map>
+            <arcgis-scene id="map-3d" hidden></arcgis-scene>
+
+            <!-- What to show: floating panel on the map's left side -->
+            <div class="chips side-chips" id="mode-chips">
+              <button class="side-chips-head" id="chips-head" type="button" aria-expanded="true" aria-controls="chips-body"><span>Харуулах</span><calcite-icon icon="chevron-up" scale="s"></calcite-icon></button>
+              <div class="side-chips-body" id="chips-body">
+                <button class="chip toggle" data-layer="drill" type="button" title="Цооногийн зам, Cu агуулга"><calcite-icon icon="pin-tear" scale="s"></calcite-icon>Цооног<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <button class="chip toggle" data-layer="geology" type="button" title="Тооцоолсон хүдрийн биет"><calcite-icon icon="layer-3d" scale="s"></calcite-icon>Геологийн загвар<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <button class="chip toggle" data-layer="geodata" type="button" title="Хил, тусгай зөвшөөрөл, геохимийн судалгаа"><calcite-icon icon="layers" scale="s"></calcite-icon>Гео мэдээллийн сан<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <button class="chip toggle" data-layer="names" type="button" title="Цооногийн нэр"><calcite-icon icon="label" scale="s"></calcite-icon>Нэр<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <button class="chip toggle" data-layer="ticks" type="button" title="50 м тутмын гүний тоо"><calcite-icon icon="number" scale="s"></calcite-icon>Гүний тоо<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <span class="chip-sep"></span>
+                <button class="chip toggle" data-layer="only" type="button" title="Газрын гадарга, суурь зургийг нууж зөвхөн цооног, биетийг харуулна"><calcite-icon icon="cube" scale="s"></calcite-icon>Газрыг нуух<calcite-icon class="chip-check" icon="check" scale="s"></calcite-icon></button>
+                <button class="chip action" data-mode="draw" type="button" title="Талбай зурж тэр хэсгийн цооногийн нэр, гүн, нөөцийг харах"><calcite-icon icon="scissors" scale="s"></calcite-icon>Газрын зүсэлт</button>
+                <span class="chip-sep" aria-hidden="true"></span>
+                <label class="raster-preview" for="raster-preview">
+                  <span>Растер турших</span>
+                  <select id="raster-preview">
+                    <option value="">Унтраалттай</option>
+                  </select>
+                </label>
+                <span id="raster-status" class="raster-status" role="status" hidden></span>
+              </div>
+            </div>
+
+            <!-- Every map button in one column -->
+            <div class="map-toolbar" id="map-toolbar">
+              <div class="tb-group tb-keep">
+                <button type="button" class="tb-btn tb-fold" id="tb-fold" aria-expanded="true" aria-controls="map-toolbar" aria-label="Хэрэгслийг хураах"><calcite-icon icon="chevrons-up" scale="s"></calcite-icon><span class="tb-tip">Хэрэгслийг хураах</span></button>
+              </div>
+              <div class="tb-group tb-views tb-keep" id="view-toggle" role="group" aria-label="Харагдац">
+                <button type="button" class="tb-btn tb-text" data-view="2d" aria-label="2D рүү буцах">2D<span class="tb-tip">2D рүү буцах</span></button>
+                <button type="button" class="tb-btn tb-text" data-view="3d" aria-label="3D харагдац">3D<span class="tb-tip">3D харагдац</span></button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-cmd="zoom-in" aria-label="Ойртуулах"><calcite-icon icon="plus" scale="s"></calcite-icon><span class="tb-tip">Ойртуулах</span></button>
+                <button type="button" class="tb-btn" data-cmd="zoom-out" aria-label="Холдуулах"><calcite-icon icon="minus" scale="s"></calcite-icon><span class="tb-tip">Холдуулах</span></button>
+                <button type="button" class="tb-btn" data-cmd="north" aria-label="Хойд зүг"><calcite-icon icon="compass-north-circle" scale="s"></calcite-icon><span class="tb-tip">Хойд зүг рүү эргүүлэх</span></button>
+                <button type="button" class="tb-btn" data-cmd="home" aria-label="Анхны байрлал"><calcite-icon icon="home" scale="s"></calcite-icon><span class="tb-tip">Анхны байрлал</span></button>
+                <button type="button" class="tb-btn" id="fullscreen" aria-label="Дэлгэц дүүргэх"><calcite-icon icon="full-screen" scale="s"></calcite-icon><span class="tb-tip">Дэлгэц дүүргэх</span></button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-cmd="legend" aria-label="Тайлбар"><calcite-icon icon="legend" scale="s"></calcite-icon><span class="tb-tip">Тайлбар ба шүүлт</span></button>
+                <button type="button" class="tb-btn" data-tool="layers" aria-label="Давхарга"><calcite-icon icon="layers" scale="s"></calcite-icon><span class="tb-tip">Давхарга</span></button>
+                <button type="button" class="tb-btn" data-tool="basemap" aria-label="Суурь зураг"><calcite-icon icon="map" scale="s"></calcite-icon><span class="tb-tip">Суурь зураг</span></button>
+                <button type="button" class="tb-btn" data-tool="filter" aria-label="Талбайгаар шүүх"><calcite-icon icon="polygon" scale="s"></calcite-icon><span class="tb-tip">Зурсан талбайгаар шүүх</span></button>
+                <button type="button" class="tb-btn" data-tool="time" aria-label="Өрөмдлөгийн он"><calcite-icon icon="clock" scale="s"></calcite-icon><span class="tb-tip">Өрөмдлөгийн он</span></button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-tool="scene" aria-label="3D тохиргоо"><calcite-icon icon="sliders-horizontal" scale="s"></calcite-icon><span class="tb-tip">3D тохиргоо</span></button>
+                <button type="button" class="tb-btn" data-tool="slice" aria-label="Хөндлөн огтлол"><calcite-icon icon="slice" scale="s"></calcite-icon><span class="tb-tip">Хөндлөн огтлол (3D)</span></button>
+                <button type="button" class="tb-btn" data-tool="measure" aria-label="Хэмжилт"><calcite-icon icon="measure" scale="s"></calcite-icon><span class="tb-tip">Хэмжилт</span></button>
+                <button type="button" class="tb-btn" data-tool="profile" aria-label="Өндрийн профиль"><calcite-icon icon="altitude" scale="s"></calcite-icon><span class="tb-tip">Өндрийн профиль</span></button>
+              </div>
+            </div>
+
+            <calcite-panel id="tool-panel" class="tool-popover" closable hidden>
+              <div id="tool-panel-body" class="tool-panel-body"></div>
+            </calcite-panel>
+
+            <div id="bottom-dock" class="bottom-dock" hidden></div>
+            <div id="hover-tip" class="hover-tip" hidden></div>
+            <!-- Two holes side by side -->
+            <div id="compare-tray" class="compare-tray" hidden></div>
+            <section id="compare-view" class="compare-view" hidden></section>
+            <div id="status-bar" class="status-bar"></div>
+            <!-- Ground see-through, straight on the map (3D only) -->
+            <div id="ground-control" class="ground-control" hidden>
+              <button type="button" class="gc-label" title="Дарж солих: 100 → 50 → 15 %"><calcite-icon icon="surface" scale="s"></calcite-icon>Газрын гадарга</button>
+              <input type="range" min="0" max="100" step="1" value="60" aria-label="Газрын гадаргын тод байдал" />
+              <span class="gc-value">60 %</span>
+            </div>
+            <!-- First-load progress -->
+            <div id="load-status" class="load-status" role="status" aria-live="polite"></div>
+          </section>
+          <div class="splitter" data-side="right" role="separator" aria-orientation="vertical" aria-controls="map-card" aria-label="Баруун самбарын өргөн" tabindex="0"><span class="grip"></span></div>
+
+          <!-- Right: details of the selection -->
+          <aside class="side right">
+            <section class="card grow">
+              <header class="card-head with-action">
+                <div>
+                  <h3 id="detail-title">Ерөнхий мэдээлэл</h3>
+                  <p id="detail-subtitle"></p>
+                </div>
+                <button class="round-button small" id="detail-clear" type="button" title="Сонголт арилгах" hidden>
+                  <calcite-icon icon="x" scale="s"></calcite-icon>
+                </button>
+              </header>
+              <div class="card-body" id="detail-body"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign-in screen (only with VITE_REQUIRE_LOGIN=true and an app id) -->
+    <div class="login-gate" id="login-gate" hidden>
+      <div class="gate-card">
+        <img src="/erdenet-logo.png" alt="" class="gate-logo" />
+        <h2>“ЭРДЭНЭТ ҮЙЛДВЭР” ТӨҮГ</h2>
+        <p class="gate-sub">Геологийн мэдээллийн систем</p>
+        <p>Системд нэвтэрч орно уу</p>
+        <button type="button" class="gate-button" data-act="signin">
+          <calcite-icon icon="sign-in" scale="s"></calcite-icon>ArcGIS бүртгэлээр нэвтрэх
+        </button>
+        <p class="gate-note">Байгууллагын ArcGIS бүртгэлээрээ нэвтэрнэ.</p>
+        <p class="gate-error" hidden>Нэвтэрч чадсангүй. Дахин оролдоно уу.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
