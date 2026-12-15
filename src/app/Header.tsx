@@ -27,7 +27,7 @@ function Brand() {
 
 function HeaderActions() {
   return (
-    <div className="topbar-end flex items-center gap-2.5 max-[641px]:col-start-3 max-[641px]:row-start-1 max-[641px]:gap-1.5">
+    <div className="topbar-end flex min-w-0 items-center gap-2.5 [&>.round-button]:shrink-0 max-[641px]:col-start-3 max-[641px]:row-start-1 max-[641px]:gap-1.5">
       <ThemeToggle />
       <button
         className="round-button lang-button"

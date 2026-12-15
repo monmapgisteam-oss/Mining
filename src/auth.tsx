@@ -69,9 +69,9 @@ export async function setupAuth() {
       // Discard map layers and in-memory data belonging to the old session.
       window.location.reload();
     });
-    const { username, thumbnailUrl } = portal.user;
+    const { fullName, username, thumbnailUrl } = portal.user;
     updateHeader({
-      user: { username, thumbnailUrl },
+      user: { displayName: fullName?.trim() || username, thumbnailUrl },
       loginStatus: "signed-in",
     });
   }

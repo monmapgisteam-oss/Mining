@@ -74,7 +74,7 @@ function Avatar({ photo }: { photo?: string | null }) {
 }
 
 export function AccountButton() {
-  const { user, portalUrl, signOut } = useHeaderState();
+  const { user, signOut } = useHeaderState();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -104,18 +104,20 @@ export function AccountButton() {
 
   if (!user) return null;
   return (
-    <div className="user-box relative" id="user-box" ref={box}>
+    <div className="user-box relative min-w-0" id="user-box" ref={box}>
       <button
         ref={button}
-        className="user-button signed-in round-button"
+        className="user-button signed-in inline-flex h-[38px] max-w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-solid border-(--app-border) bg-(--app-card) py-0 pr-3 pl-[3px] [font-family:inherit] text-[0.8rem] font-semibold text-(--app-text) hover:bg-(--app-card-2) max-[901px]:w-[38px] max-[901px]:px-0"
         id="user-button"
         type="button"
         aria-expanded={open}
         aria-controls="user-menu"
         aria-label="Хэрэглэгчийн цэс"
+        aria-describedby="account-name"
         onClick={() => setOpen(!open)}
       >
         <Avatar photo={user.thumbnailUrl} />
+        <bdi id="account-name" data-no-i18n="" className="max-w-[136px] truncate max-[901px]:hidden">{user.displayName}</bdi>
       </button>
       <section
         className="user-menu absolute top-[calc(100%+8px)] right-0 z-60 box-border max-h-[calc(100dvh-72px)] w-[min(240px,100vw-24px)] overflow-y-auto rounded-[14px] border border-solid border-(--app-border) bg-(--app-card) p-3 text-(--app-text) shadow-[0_8px_28px_rgb(0_0_0/18%)]"
@@ -123,14 +125,13 @@ export function AccountButton() {
       >
         {open && (
           <>
-            <div className="mb-2 flex items-center justify-between gap-3 pl-2.5">
-              <span className="um-label">Нэвтэрсэн</span>
+            <div className="mb-3 flex items-center justify-between gap-3 pl-2.5">
+              <div className="grid min-w-0 gap-1">
+                <span className="um-label">Нэвтэрсэн</span>
+                <bdi className="wrap-anywhere text-[0.9rem] font-semibold" data-no-i18n="">{user.displayName}</bdi>
+              </div>
               <CloseButton onClick={dismiss} />
             </div>
-            <a className="um-item box-border no-underline" href={portalUrl + "/home/user.html?user=" + encodeURIComponent(user.username)} target="_blank" rel="noopener noreferrer">
-              <calcite-icon icon="launch" scale="s" />
-              ArcGIS профайл
-            </a>
             <button type="button" className="um-item" data-act="signout" onClick={signOut}>
               <calcite-icon icon="sign-out" scale="s" />
               Гарах
