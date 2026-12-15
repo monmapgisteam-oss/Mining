@@ -1,5 +1,5 @@
 // Per-collar surface classifications sampled from published, georeferenced map sheets.
-const dataUrl = `${import.meta.env.BASE_URL}data/collar-raster-classes`;
+const dataUrl = "/data/collar-raster-classes";
 let catalogRequest;
 
 function loadCatalog() {

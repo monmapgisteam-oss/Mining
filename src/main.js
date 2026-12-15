@@ -1,5 +1,3 @@
-import "./style.css";
-
 // Calcite UI
 import "@esri/calcite-components/components/calcite-icon";
 import "@esri/calcite-components/components/calcite-segmented-control";
@@ -51,7 +49,7 @@ import { isDrillholesOnly, setDrillholesOnly } from "./isolate.js";
 import { utmToMercator } from "./utm.js";
 
 // Optional ArcGIS Location Platform API key (see .env.example)
-const apiKey = import.meta.env.VITE_ARCGIS_API_KEY;
+const apiKey = process.env.NEXT_PUBLIC_ARCGIS_API_KEY;
 if (apiKey) esriConfig.apiKey = apiKey;
 
 // Default extent: mine site (boreholes, profiles, stockpiles)
@@ -212,51 +210,11 @@ setupAuth();
 const initialCollars = drill.getCollars();
 {
   const box = document.getElementById("load-status");
-  box.innerHTML = '<span class="spinner"></span><b>Цооног ачаалж байна…</b>';
   initialCollars.then(() => {
     box.classList.add("done");
     box.innerHTML = "<b>✓ Бэлэн</b>";
     setTimeout(() => (box.hidden = true), 1500);
   }, () => { box.textContent = "Алдаа гарлаа"; });
-}
-
-// "Харуулах" panel folds to its heading (kept between visits; folded on small screens)
-{
-  const panel = document.getElementById("mode-chips");
-  const head = document.getElementById("chips-head");
-  const stored = localStorage.getItem("chipsFolded");
-  const setFolded = (folded) => {
-    panel.classList.toggle("folded", folded);
-    head.setAttribute("aria-expanded", String(!folded));
-    head.querySelector("calcite-icon").icon = folded ? "chevron-down" : "chevron-up";
-  };
-  setFolded(stored === null ? window.innerWidth < 1200 : stored === "1");
-  head.addEventListener("click", () => {
-    const folded = !panel.classList.contains("folded");
-    setFolded(folded);
-    localStorage.setItem("chipsFolded", folded ? "1" : "0");
-  });
-}
-
-// Map toolbar folds to 2D/3D (and an open tool's button); remembered.
-{
-  const toolbar = document.getElementById("map-toolbar");
-  const fold = document.getElementById("tb-fold");
-  const setFolded = (folded) => {
-    toolbar.classList.toggle("folded", folded);
-    const label = folded ? "Хэрэгслийг дэлгэх" : "Хэрэгслийг хураах";
-    fold.setAttribute("aria-expanded", String(!folded));
-    fold.setAttribute("aria-label", label);
-    fold.querySelector(".tb-tip").textContent = label;
-    fold.querySelector("calcite-icon").icon = folded ? "chevrons-down" : "chevrons-up";
-  };
-  const stored = localStorage.getItem("toolbarFolded");
-  setFolded(stored === null ? window.innerHeight < 700 : stored === "1");
-  fold.addEventListener("click", () => {
-    const folded = !toolbar.classList.contains("folded");
-    setFolded(folded);
-    localStorage.setItem("toolbarFolded", folded ? "1" : "0");
-  });
 }
 
 setToolContext({
@@ -265,8 +223,6 @@ setToolContext({
   labels: [names, ticks],
   home: (view) => ({ center: INITIAL_CENTER, zoom: INITIAL_ZOOM, ...(view.type === "3d" ? { tilt: 60, heading: 0 } : {}) }),
 });
-
-
 
 getDrillingTimeExtent(collars)
   .then(setTimeExtent)
@@ -387,31 +343,6 @@ map.layers.find((layer) => layer.title === "Овоолго")?.set("opacity", 0.4
 if (new URLSearchParams(window.location.search).get("view") !== "2d") {
   showView("3d");
 }
-
-// Fullscreen for the whole app
-const fullscreenButton = document.getElementById("fullscreen");
-fullscreenButton.addEventListener("click", () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
-});
-document.addEventListener("fullscreenchange", () => {
-  const on = Boolean(document.fullscreenElement);
-  fullscreenButton.querySelector("calcite-icon").icon = on ? "full-screen-exit" : "full-screen";
-  const label = on ? "Бүтэн дэлгэцээс гарах" : "Дэлгэц дүүргэх";
-  fullscreenButton.setAttribute("aria-label", label);
-  fullscreenButton.querySelector(".tb-tip").textContent = label;
-});
-
-// Light / dark theme (remembered)
-const themeButton = document.getElementById("theme-toggle");
-function setTheme(dark) {
-  document.body.classList.toggle("calcite-mode-dark", dark);
-  document.body.classList.toggle("calcite-mode-light", !dark);
-  themeButton.querySelector("calcite-icon").icon = dark ? "brightness" : "moon";
-  localStorage.setItem("theme", dark ? "dark" : "light");
-}
-setTheme(localStorage.getItem("theme") === "dark");
-themeButton.addEventListener("click", () => setTheme(!document.body.classList.contains("calcite-mode-dark")));
 
 // Show / hide chips above the map: each one switches its content on or
 // off on its own, so holes and the geological model can be seen one at a

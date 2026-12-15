@@ -1,22 +1,35 @@
 # Mining WebMap
 
-Уул уурхайн веб газрын зураг. ArcGIS Maps SDK for JavaScript (5.2) дээр 2D (MapView) болон 3D (SceneView) харагдацтай.
+Уул уурхайн веб газрын зураг. Next.js 16 (App Router), React 19, Tailwind CSS 4 болон ArcGIS Maps SDK for JavaScript 5.2 ашиглан 2D (MapView), 3D (SceneView) харагдацыг харуулна.
 
 ## Ажиллуулах
 
+Node.js 20.9 буюу түүнээс шинэ хувилбар шаардлагатай.
+
 ```bash
-npm install
-npm run dev      # хөгжүүлэлтийн server: http://localhost:5173
-npm run build    # production build -> dist/
+npm ci
+npm run dev      # http://localhost:3000
 ```
 
-`?view=3d` параметрээр 3D горимоор шууд нээнэ.
+Хөгжүүлэлтийн серверийг зогсоогоод дараах тушаалаар production хувилбарыг шалгана.
+
+```bash
+npm run build    # .next/
+npm start        # http://localhost:3000
+```
+
+Анх 3D горимоор нээгдэнэ. `?view=2d` параметрээр цооногийн цэгүүдийг 2D зураг дээр нээнэ.
+
+Vercel дээр төслийн Framework Preset тохиргоог **Next.js** болгож, Build Command болон Output Directory тохиргоог үндсэн утгаар нь ашиглана. Орчны хувьсагчдыг `.env.example` загвараар тохируулна. Хуучин `VITE_*` нэртэй дөрвөн хувьсагчийг `next.config.mjs` дэмжих бөгөөд `NEXT_PUBLIC_*` нэртэй утгыг эхэлж ашиглана. Эдгээр утга браузерт харагдах тул нууц түлхүүр оруулж болохгүй. Утгыг өөрчилсний дараа дахин build хийнэ.
 
 ## Бүтэц
 
-- `index.html` — `<arcgis-map>` (2D), `<arcgis-scene>` (3D), UI component-ууд
+- `src/app/layout.jsx` — хэл, хуудасны гарчиг, Calcite, ArcGIS болон аппын CSS
+- `src/app/page.jsx` — `<arcgis-map>` (2D), `<arcgis-scene>` (3D), хоёр талын самбар
+- `src/app/Header.jsx`, `src/app/MapControls.jsx` — Tailwind ашигласан толгой хэсэг, нэвтрэх дэлгэц, газрын зургийн удирдлага
+- `src/app/MapRuntime.jsx` — хуудас браузерт бэлэн болмогц ArcGIS-ийг ачаална
 - `src/main.js` — хоёр view-д хуваалцсан нэг `Map`, 2D/3D шилжүүлэлт
-- `src/style.css` — layout
+- `src/style.css` — Tailwind, цайвар болон бараан горимын өнгө, газрын зургийн хэрэгслүүдийн загвар
 
 ## Давхаргууд
 
@@ -106,7 +119,7 @@ Header-ийн **EN / МН** товч бүх интерфэйсийг англи 
 
 ## Нэвтрэх (ArcGIS бүртгэл)
 
-`src/auth.js`: header-ийн **Нэвтрэх** товч байгууллагын ArcGIS (Online эсвэл Enterprise) бүртгэлээр OAuth 2.0-оор нэвтрүүлнэ. Нэвтэрсний дараа товч хэрэглэгчийн нэрийн эхний үсэг, зурагтай болж, цэсэнд нэр, хэрэглэгчийн нэр, байгууллага, **Гарах** харагдана. Тохиргоо (`.env`): `VITE_OAUTH_APP_ID` (портал дээр бүртгэсэн app-ийн client id, redirect URL-д энэ сайтын хаягийг нэмнэ), `VITE_PORTAL_URL` (анхдагч нь ArcGIS Online), `VITE_REQUIRE_LOGIN=true` бол програм эхлэхэд нэвтрэх дэлгэц гарна. App id байхгүй бол товч зөвхөн тохируулах заавар харуулна. **Анхаар:** нэвтрэх дэлгэц нь зөвхөн үүдний хаалга. Өгөгдлийг жинхэнэ хамгаалах арга нь үйлчилгээнүүдийг портал дээр зөвхөн байгууллагад хуваалцах явдал; тэгвэл тэдгээрийг ачаалахаас өмнө мөн энэ нэвтрэлтийг шаардана.
+`src/auth.js`: header-ийн **Нэвтрэх** товч байгууллагын ArcGIS (Online эсвэл Enterprise) бүртгэлээр OAuth 2.0-оор нэвтрүүлнэ. Нэвтэрсний дараа товч хэрэглэгчийн нэрийн эхний үсэг, зурагтай болж, цэсэнд нэр, хэрэглэгчийн нэр, байгууллага, **Гарах** харагдана. Тохиргоо (`.env`): `NEXT_PUBLIC_OAUTH_APP_ID` (портал дээр бүртгэсэн app-ийн client id, redirect URL-д энэ сайтын хаягийг нэмнэ), `NEXT_PUBLIC_PORTAL_URL` (анхдагч нь ArcGIS Online), `NEXT_PUBLIC_REQUIRE_LOGIN=true` бол програм эхлэхэд нэвтрэх дэлгэц гарна. App id байхгүй бол товч зөвхөн тохируулах заавар харуулна. **Анхаар:** нэвтрэх дэлгэц нь зөвхөн үүдний хаалга. Өгөгдлийг жинхэнэ хамгаалах арга нь үйлчилгээнүүдийг портал дээр зөвхөн байгууллагад хуваалцах явдал; тэгвэл тэдгээрийг ачаалахаас өмнө мөн энэ нэвтрэлтийг шаардана.
 
 ## UX сайжруулалт (аудитын дараа)
 
@@ -142,4 +155,4 @@ Header-ийн **EN / МН** товч бүх интерфэйсийг англи 
 
 ## API key (заавал биш)
 
-Esri-ийн нийтийн basemap-ууд key-гүй ажиллана. ArcGIS Location Platform-ийн basemap style, geocoding зэрэг үйлчилгээ хэрэглэх бол `.env.example`-г `.env` болгож хуулаад `VITE_ARCGIS_API_KEY`-г бөглөнө.
+Esri-ийн нийтийн basemap-ууд key-гүй ажиллана. ArcGIS Location Platform-ийн basemap style, geocoding зэрэг үйлчилгээ хэрэглэх бол `.env.example`-г `.env` болгож хуулаад `NEXT_PUBLIC_ARCGIS_API_KEY`-г бөглөнө.

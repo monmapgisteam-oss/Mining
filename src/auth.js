@@ -2,9 +2,9 @@
  * Sign-in with the organization's ArcGIS account (OAuth 2.0, redirect).
  *
  * .env:
- *   VITE_OAUTH_APP_ID   client id of an app registered in the portal
- *   VITE_PORTAL_URL     portal, default https://www.arcgis.com
- *   VITE_REQUIRE_LOGIN  "true": show a sign-in screen until signed in
+ *   NEXT_PUBLIC_OAUTH_APP_ID   client id of an app registered in the portal
+ *   NEXT_PUBLIC_PORTAL_URL     portal, default https://www.arcgis.com
+ *   NEXT_PUBLIC_REQUIRE_LOGIN  "true": show a sign-in screen until signed in
  *
  * Without an app id the header button only explains how to set it up.
  * The sign-in screen is a front door, not a lock: what keeps data private
@@ -15,9 +15,9 @@ import esriId from "@arcgis/core/identity/IdentityManager";
 import OAuthInfo from "@arcgis/core/identity/OAuthInfo";
 import Portal from "@arcgis/core/portal/Portal";
 
-const APP_ID = import.meta.env.VITE_OAUTH_APP_ID;
-const PORTAL_URL = (import.meta.env.VITE_PORTAL_URL || "https://www.arcgis.com").replace(/\/$/, "");
-const REQUIRE = import.meta.env.VITE_REQUIRE_LOGIN === "true";
+const APP_ID = process.env.NEXT_PUBLIC_OAUTH_APP_ID;
+const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "https://www.arcgis.com").replace(/\/$/, "");
+const REQUIRE = process.env.NEXT_PUBLIC_REQUIRE_LOGIN === "true";
 const SHARING = `${PORTAL_URL}/sharing`;
 
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -79,7 +79,7 @@ export async function setupAuth() {
         ? ""
         : `<div class="um-head">
             <b>Нэвтрэх тохиргоо хийгдээгүй байна.</b>
-            <span class="um-sub">Админ: .env файлд VITE_OAUTH_APP_ID-г тохируулна.</span>
+            <span class="um-sub">Админ: .env файлд NEXT_PUBLIC_OAUTH_APP_ID-г тохируулна.</span>
           </div>`;
     }
     if (gate) gate.hidden = !(REQUIRE && APP_ID && !user);
